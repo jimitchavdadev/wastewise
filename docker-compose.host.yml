@@ -1,0 +1,12 @@
+services:
+  postgres:
+    network_mode: host
+    command: ["-p", "15506"]
+
+  redis:
+    network_mode: host
+    command: ["--port", "16406"]
+
+  nats:
+    network_mode: host
+    command: ["-p", "14226"]
