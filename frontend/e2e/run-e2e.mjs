@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from '/home/zoro/Roger/Projects/All-Stack/Urban/civicos/frontend/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 
 const BASE_URL = process.env.E2E_WEB_URL || 'http://127.0.0.1:13106';
 const OUT_DIR = path.resolve(process.cwd(), '../test-results');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const browser = await chromium.launch({
-  executablePath: '/home/zoro/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome',
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
   args: ['--no-sandbox', '--disable-gpu'],
 });
 
