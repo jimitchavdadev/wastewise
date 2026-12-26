@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 
 const chromePath =
   process.env.CHROME_BIN ||
-  '/home/zoro/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined;
 
 export default defineConfig({
   testDir: './e2e',
